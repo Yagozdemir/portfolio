@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IT Support | Front-End Development | AI-Assisted Solutions. Yağız Özdemir'in profesyonel portfolyo sitesi. Ankara, Türkiye / Remote. Yeni iş fırsatlarına açık.">
+  <meta name="author" content="Yağız Özdemir">
+  <link rel="canonical" href="https://yagozdemir.github.io/portfolio/">
+  <meta name="theme-color" content="#08090D">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yagozdemir.github.io/portfolio/">
+  <meta property="og:title" content="Yağız Özdemir — Digital Identity">
+  <meta property="og:description" content="IT Support | Front-End Development | AI-Assisted Solutions. Professional portfolio of Yağız Özdemir.">
+  <meta property="og:image" content="https://yagozdemir.github.io/portfolio/assets/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yağız Özdemir","url":"https://yagozdemir.github.io/portfolio/","email":"mailto:yagozdemir0@gmail.com","jobTitle":"IT Support | Front-End Development | AI-Assisted Solutions","address":{"@type":"PostalAddress","addressLocality":"Ankara","addressCountry":"TR"},"sameAs":["https://github.com/Yagozdemir","https://www.linkedin.com/in/yağız-özdemir-2a224a31a/"]}</script>
+  <script>
+    (() => {
+      try {
+        const introSeen = sessionStorage.getItem("portfolio-intro-seen") === "1";
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.documentElement.classList.add(introSeen || reducedMotion ? "intro-skip" : "intro-pending");
+      } catch (e) {
+        document.documentElement.classList.add("intro-pending");
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <title>Yağız Özdemir — Digital Identity</title>
+</head>
+<body class="intro-active">
+  <div id="intro">
+    <div class="intro-overlay"></div>
+    <div class="intro-content">
+      <div class="monogram-wrap">
+      <svg class="monogram" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="yagozdemir">
+          <defs>
+            <linearGradient id="mono-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".43" stop-color="#6b8db9"/><stop offset=".72" stop-color="#d9e8ff"/><stop offset="1" stop-color="#4e71a4"/></linearGradient>
+          </defs>
+        <text x="250" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="68" font-weight="800" letter-spacing="-2"><tspan fill="#78b9ff">y</tspan><tspan fill="url(#mono-metal)">agozdemir</tspan></text>
+        <path class="mono-line" d="M48 96 H452" fill="none" stroke="#78b9ff" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <button id="skip-intro" class="skip-intro" data-tr="intro.skip" data-tr-aria-label="intro.skipAria" aria-label="Giriş animasyonunu geç">Geç</button>
+  </div>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <div class="scroll-progress">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="yagozdemir — Ana sayfa"><span class="logo-wordmark"><span class="logo-accent">y</span>agozdemir</span></a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Ana navigasyon">
+        <a href="#" class="nav-link active" data-section="home" data-tr="nav.home">Ana Sayfa</a>
+        <a href="#about" class="nav-link" data-section="about" data-tr="nav.about">Hakkımda</a>
+        <a href="#experience" class="nav-link" data-section="experience" data-tr="nav.experience">Deneyim</a>
+        <a href="#skills" class="nav-link" data-section="skills" data-tr="nav.skills">Yetenekler</a>
+        <a href="#ai" class="nav-link" data-section="ai" data-tr="nav.ai">Yapay Zekâ</a>
+        <a href="#projects" class="nav-link" data-section="projects" data-tr="nav.projects">Projeler</a>
+        <a href="#education" class="nav-link" data-section="education" data-tr="nav.education">Eğitim</a>
+        <a href="#contact" class="nav-link" data-section="contact" data-tr="nav.contact">İletişim</a>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Tema değiştir" title="Tema değiştir">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"></path></svg>
+          </button>
+          <button id="lang-toggle" class="lang-toggle" aria-label="Dil değiştir" title="Dil değiştir">
+            <span class="lang-label">TR</span>
+            <svg class="icon-tr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <svg class="icon-en" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-7l-4 -4h-3l-4 4h-7a2 2 0 0 1 -2 -2v-6z"></path><path d="M7 15l3 3l4 -4"></path></svg>
+          </button>
+        </div>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" data-tr-aria-label="nav.menuOpen" aria-label="Menüyü aç">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="mobile-menu" id="mobile-menu" role="menu">
+        <a href="#" class="mobile-nav-link active" data-section="home" data-tr="nav.home">Ana Sayfa</a>
+        <a href="#about" class="mobile-nav-link" data-section="about" data-tr="nav.about">Hakkımda</a>
+        <a href="#experience" class="mobile-nav-link" data-section="experience" data-tr="nav.experience">Deneyim</a>
+        <a href="#skills" class="mobile-nav-link" data-section="skills" data-tr="nav.skills">Yetenekler</a>
+        <a href="#ai" class="mobile-nav-link" data-section="ai" data-tr="nav.ai">Yapay Zekâ</a>
+        <a href="#projects" class="mobile-nav-link" data-section="projects" data-tr="nav.projects">Projeler</a>
+        <a href="#education" class="mobile-nav-link" data-section="education" data-tr="nav.education">Eğitim</a>
+        <a href="#contact" class="mobile-nav-link" data-section="contact" data-tr="nav.contact">İletişim</a>
+        <div class="mobile-actions">
+          <button id="theme-toggle-mobile" class="theme-toggle">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"></path></svg>
+          </button>
+          <button id="lang-toggle-mobile" class="lang-toggle">
+            <span class="lang-label">TR</span>
+          </button>
+          <a id="cv-download-mobile" href="assets/documents/cv.pdf" download class="btn btn-primary" style="display: none;">
+            <span data-text-content="home.downloadCV">CV İndir</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero section" aria-label="Ana Sayfa">
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="hero-badge" data-tr="home.openToWork">Yeni İş Fırsatlarına Açık</span>
+
+            <div class="hero-name-wrap">
+              <h1 class="hero-name" data-tr="home.name">Yağız Özdemir</h1>
+              <div class="name-glow"></div>
+            </div>
+
+            <div class="hero-title-wrap">
+              <div class="title-masked">
+                <span class="mask-word" data-tr="home.titleWord1">IT Support</span>
+                <span class="mask-word" data-tr="home.titleWord2">Technical Support</span>
+                <span class="mask-word" data-tr="home.titleWord3">Front-End Development</span>
+                <span class="mask-word" data-tr="home.titleWord4">AI-Assisted Solutions</span>
+                <span class="mask-word" data-tr="home.titleWord5">Problem Solving</span>
+              </div>
+            </div>
+
+            <p class="hero-slogan" data-tr="home.slogan">Technology. Problem Solving. Artificial Intelligence.</p>
+            <p class="hero-intro" data-tr="home.intro">Teknoloji ve yapay zekânın sunduğu olanakları keşfediyorum, fikirlerimi projelere dönüştürüyorum ve her yeni çalışmayla kendimi geliştiriyorum.</p>
+
+            <div class="hero-meta">
+              <span data-tr="home.location">Ankara, Türkiye / Remote</span>
+            </div>
+
+            <div class="hero-actions">
+            <a id="cv-download" href="assets/documents/cv.pdf" download class="btn btn-primary" style="display: none;">
+              <span data-text-content="home.downloadCV">CV İndir</span> <span class="btn-arrow">→</span>
+            </a>
+            <a href="#projects" class="btn btn-outline">
+              <span data-text-content="home.viewProjects">Projelerimi İncele</span> <span class="btn-arrow">→</span>
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <span data-text-content="home.contactMe">İletişime Geç</span> <span class="btn-arrow">→</span>
+            </a>
+            </div>
+
+            <div class="hero-social">
+              <a href="https://www.linkedin.com/in/yağız-özdemir-2a224a31a/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.56c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 9h3.56v11.45H3.56V9ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/></svg>
+                <span data-text-content="home.linkedin">LinkedIn</span>
+              </a>
+              <a href="https://github.com/Yagozdemir" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.16 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.4s2.04.13 3 .4c2.29-1.55 3.3-1.23 3.3-1.23.66 1.64.24 2.86.12 3.16.77.84 1.24 1.91 1.24 3.22 0 4.62-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>
+                <span data-text-content="home.github">GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="tech-ecosystem" role="img" aria-label="Teknoloji ekosistemi görselleştirmesi">
+              <svg class="orbit-links" aria-hidden="true" pointer-events="none" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></svg>
+              <div class="tech-spotlight" aria-hidden="true"></div>
+              <div class="tech-core">
+                <div class="core-glow"></div>
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+                  <text x="50" y="63" font-family="Inter,sans-serif" font-weight="900" font-size="40" letter-spacing="-3" text-anchor="middle"><tspan fill="#78b9ff">Y</tspan><tspan fill="white">.</tspan></text>
+                </svg>
+              </div>
+              <div class="orbit-wrapper" aria-hidden="true">
+                <div class="orbit-ring" style="--orbit-d: 240px; --orbit-duration: 20s;"></div>
+                <div class="orbit-ring" style="--orbit-d: 340px; --orbit-duration: 32s;"></div>
+                <div class="orbit-ring" style="--orbit-d: 400px; --orbit-duration: 44s;"></div>
+                <div class="orbit-node" style="--angle: 270deg; --orbit-radius: 160px; --orbit-speed: 1;">
+                  <div class="node-card" data-tr="home.itSupport">IT Support</div>
+                  <div class="node-dot"></div>
+                </div>
+                <div class="orbit-node" style="--angle: 30deg; --orbit-radius: 160px; --orbit-speed: 1;">
+                  <div class="node-card" data-tr="home.development">Front-End Development</div>
+                  <div class="node-dot"></div>
+                </div>
+                <div class="orbit-node" style="--angle: 150deg; --orbit-radius: 160px; --orbit-speed: 1;">
+                  <div class="node-card" data-tr="home.ai">Artificial Intelligence</div>
+                  <div class="node-dot"></div>
+                </div>
+              </div>
+              <div class="tech-particles" id="techParticles"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bg">
+        <div class="bg-glow glow-1"></div>
+        <div class="bg-glow glow-2"></div>
+      </div>
+    </section>
+
+    <section id="home-sections" class="section" aria-label="Profesyonel alanlar">
+      <div class="container">
+        <div class="home-sections" role="grid" aria-label="Profesyonel alanlar">
+          <div class="home-card card reveal-item" data-reveal="fade-up">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3 data-tr="home.itSupport">IT Support</h3>
+            <p data-tr="home.itSupportSub">Technical Support &amp; Problem Solving</p>
+          </div>
+          <div class="home-card card reveal-item" data-reveal="fade-up">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3 data-tr="home.development">Development</h3>
+            <p data-tr="home.developmentSub">Web &amp; Front-End Development</p>
+          </div>
+          <div class="home-card card reveal-item" data-reveal="fade-up">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5L12 2"></path><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3 data-tr="home.ai">Artificial Intelligence</h3>
+            <p data-tr="home.aiSub">AI-Assisted Productivity</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-label="Hakkımda">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="about.title">Hakkımda</h2>
+          <p data-tr="about.summary">Destek deneyimimi front-end eğitimimle birleştiriyorum.</p>
+        </div>
+
+        <div class="about-grid reveal-item" data-reveal="fade-up">
+          <div class="about-text">
+            <h3 data-tr="about.intro">Kullanıcı sorunlarını anlayıp pratik çözümler üretmeye odaklanıyorum.</h3>
+            <p data-tr="about.experience">Zirve Muhasebe Programı kullanıcı desteği deneyimim sayesinde müşteri iletişimi, problem çözme, kullanıcı desteği ve yazılım destek süreçlerinde tecrübe kazandım.</p>
+            <p data-tr="about.education">BilgeAdam Akademi'de 200 saatlik Front-End Development eğitimi aldım. HTML, CSS, temel JavaScript ve web geliştirme alanlarında bilgi sahibiyim.</p>
+            <p data-tr="about.traits">Araştırmayı seven, çözüm odaklı, öğrenmeye açık, teknolojik gelişmeleri takip eden ve ekip çalışmasına uyumlu biriyim.</p>
+          </div>
+          <div class="about-visual reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.2s">
+            <div class="about-info-card">
+              <div class="info-row">
+                <span class="info-label" data-tr="about.labelLocation">Konum</span>
+                <span class="info-value" data-tr="about.locationValue">Ankara, Türkiye</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label" data-tr="about.labelWorkPreference">Çalışma Tercihi</span>
+                <span class="info-value" data-tr="about.workPreferenceValue">Ankara / Remote</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label" data-tr="about.labelExperience">Deneyim</span>
+                <span class="info-value" data-tr="about.experienceValue">Zirve Muhasebe Programı — Kullanıcı Desteği</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label" data-tr="about.labelEducation">Eğitim</span>
+                <span class="info-value" data-tr="about.educationValue">BilgeAdam Akademi — Front-End Development (200 Saat)</span>
+              </div>
+              <div class="info-row"><span class="info-label" data-tr="about.labelEnglish">İngilizce</span><span class="info-value" data-tr="about.englishValue">Başlangıç düzeyi</span></div>
+              <div class="info-row"><span class="info-label" data-tr="about.labelSchedule">Çalışma Düzeni</span><span class="info-value" data-tr="about.scheduleValue">Vardiyalı ve hafta sonu çalışmaya uygun</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-label="İş Deneyimi">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="experience.title">İş Deneyimi</h2>
+          <p data-tr="experience.subtitle">Kariyer Zaman Çizelgesi</p>
+        </div>
+
+        <div class="timeline-wrapper reveal-item" data-reveal="fade-up">
+          <div class="timeline" aria-label="Kariyer zaman çizelgesi">
+            <svg class="timeline-line" id="timelineSvg" width="100%" height="100%" style="position:absolute;top:0;left:0;pointer-events:none;">
+              <line class="line-path" x1="24" y1="0" x2="24" y2="0" stroke="var(--border)" stroke-width="2"/>
+              <line class="line-fill" id="timelineFill" x1="24" y1="0" x2="24" y2="0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="timeline-item reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.1s">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-meta">
+                  <span data-tr="experience.company">Bilkent Kurumsal Çözümler — Zirve Muhasebe Programı</span>
+                  <span>·</span>
+                  <span data-tr="experience.location">Ankara, Türkiye</span>
+                </div>
+                <p class="timeline-position" data-tr="experience.position">Çağrı Merkezi Operatörü</p>
+                <p class="timeline-type" data-tr="experience.firstDate">Mayıs 2025 – Temmuz 2025 · Hibrit</p>
+                <div class="timeline-responsibilities">
+                  <h4 data-tr="experience.responsibilitiesTitle">Görev ve Yetkinlikler</h4>
+                  <ul>
+                    <li data-tr="home.introItem1">Müşteri ve kullanıcı desteği</li>
+                    <li data-tr="home.introItem2">Muhasebe yazılımı kullanım desteği</li>
+                    <li data-tr="home.introItem3">Kullanıcı sorunlarının analiz edilmesi</li>
+                    <li data-tr="home.introItem4">Teknik sorunların çözümüne yönelik destek</li>
+                    <li data-tr="home.introItem5">Yazılım destek süreçleri</li>
+                    <li data-tr="home.introItem6">Etkili müşteri iletişimi</li>
+                    <li data-tr="home.introItem7">Problem çözme</li>
+                    <li data-tr="home.introItem8">Kullanıcı memnuniyeti</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item reveal-item" data-reveal="fade-up">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-meta"><span>Tepe İnşaat Sanayi A.Ş.</span><span>·</span><span>Ankara</span></div>
+                <p class="timeline-position" data-tr="experience.tepePosition">Muhasebe ve Ofis Elemanı</p>
+                <p class="timeline-type" data-tr="experience.tepeDate">Mart 2022 – Haziran 2023 · Ofiste</p>
+                <ul class="timeline-responsibilities">
+                  <li data-tr="experience.tepeTask1">Muhasebe süreçlerine destek ve günlük iş takibi</li>
+                  <li data-tr="experience.tepeTask2">Ofis işleyişi ve kurumsal çalışma süreçleri</li>
+                  <li data-tr="experience.tepeTask3">Profesyonel iletişim ve ekip çalışması</li>
+                </ul>
+              </div>
+            </div>
+            <div class="timeline-item reveal-item" data-reveal="fade-up">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-meta"><span>Tepe İnşaat Sanayi A.Ş.</span><span>·</span><span>Ankara</span></div>
+                <p class="timeline-position" data-tr="experience.internPosition">Muhasebe Stajyeri</p>
+                <p class="timeline-type" data-tr="experience.internDate">Haziran 2021 – Şubat 2022 · Ofiste</p>
+                <ul class="timeline-responsibilities">
+                  <li data-tr="experience.internTask1">Muhasebe ve finans süreçlerinde mesleki deneyim</li>
+                  <li data-tr="experience.internTask2">Kurumsal ofis işleyişini öğrenme ve mesleki gelişim</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-label="Teknik Yetenekler">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="skills.title">Teknik Yetenekler</h2>
+          <p data-tr="skills.subtitle">Yeteneklerim kategorilere ayrılmıştır</p>
+        </div>
+
+        <div class="bento-grid reveal-item" data-reveal="fade-up">
+          <div class="skill-category card bento-item" data-tilt>
+            <div class="bento-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3 data-tr="skills.categories.it">IT &amp; Technical Support</h3>
+            <div class="skill-list">
+              <li class="skill-item tilt-child" data-tr="skills.items.itHelpDesk">IT Help Desk</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.technicalSupport">Technical Support</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.softwareSupport">Software Support</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.customerSupport">Customer Support</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.troubleshooting">Troubleshooting</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.problemSolving">Problem Solving</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.userSupport">Kullanıcı desteği</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.accountingSoftwareSupport">Muhasebe yazılımı desteği</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.computerSoftwareKnowledge">Bilgisayar ve yazılım bilgisi</li>
+            </div>
+          </div>
+
+          <div class="skill-category card bento-item" data-tilt>
+            <div class="bento-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3 data-tr="skills.categories.frontend">Front-End Development</h3>
+            <div class="skill-list">
+              <li class="skill-item tilt-child">HTML5</li>
+              <li class="skill-item tilt-child">CSS3</li>
+              <li class="skill-item tilt-child">JavaScript — Temel</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.responsiveWebDesign">Responsive Web Design</li>
+              <li class="skill-item tilt-child">GitHub</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.webDevelopment">Web Development</li>
+            </div>
+          </div>
+
+          <div class="skill-category card bento-item" data-tilt>
+            <div class="bento-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5L12 2"></path><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3 data-tr="skills.categories.design">Design &amp; Creative Tools</h3>
+            <div class="skill-list">
+              <li class="skill-item tilt-child">Adobe Photoshop</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.webInterfaceDesign">Web arayüz tasarımı</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.imageEditing">Görsel düzenleme</li>
+            </div>
+          </div>
+
+          <div class="skill-category card bento-item" data-tilt>
+            <div class="bento-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5L12 2"></path><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            </div>
+            <h3 data-tr="skills.categories.ai">Artificial Intelligence</h3>
+            <div class="skill-list">
+              <li class="skill-item tilt-child" data-tr="skills.items.aiAssistedDevelopment">AI-Assisted Development</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.promptEngineering">Prompt Engineering</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.aiAssistedTroubleshooting">AI-Assisted Troubleshooting</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.aiResearch">AI Research</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.aiProductivity">AI Productivity</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.codeGeneration">Code Generation</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.debugging">Debugging</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.workflowOptimization">Workflow Optimization</li>
+              <li class="skill-item tilt-child" data-tr="skills.items.aiOutputEvaluation">AI Output Evaluation</li>
+            </div>
+          </div>
+        </div>
+        <div class="bento-grid extra-skills">
+          <div class="skill-category card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"></path></svg>
+            </div>
+            <h3 data-tr="skills.accounting">Muhasebe ve Ofis</h3>
+            <ul class="skill-list"><li class="skill-item" data-tr="skills.items.accountingFinance">Muhasebe ve finansman</li><li class="skill-item">Zirve Muhasebe Programı</li><li class="skill-item" data-tr="skills.items.officeOperations">Ofis işleyişi</li><li class="skill-item" data-tr="skills.items.taskTracking">İş takibi</li><li class="skill-item" data-tr="skills.items.corporateCommunication">Kurumsal iletişim</li></ul>
+          </div>
+          <div class="skill-category card">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-1a6 6 0 0 1 12 0v1m1-14.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5v1"></path></svg>
+            </div>
+            <h3 data-tr="skills.personal">Kişisel Yetenekler</h3>
+            <ul class="skill-list"><li class="skill-item" data-tr="skills.items.problemSolving">Problem çözme</li><li class="skill-item" data-tr="skills.items.research">Araştırma</li><li class="skill-item" data-tr="skills.items.openToLearning">Öğrenmeye açıklık</li><li class="skill-item" data-tr="skills.items.teamwork">Ekip çalışması</li><li class="skill-item" data-tr="skills.items.customerCommunication">Müşteri iletişimi</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai" class="section" aria-label="Yapay Zekâ Yetkinlikleri">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="ai.title">Yapay Zekâ Yetkinlikleri</h2>
+          <p data-tr="ai.sectionTitle">AI-Powered Productivity &amp; Solutions</p>
+        </div>
+
+        <div class="ai-grid reveal-item" data-reveal="fade-up">
+          <div class="ai-text reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.1s">
+            <p data-tr="ai.description">Üretken yapay zekâyı araştırma, kodlama ve hata ayıklamada yardımcı olarak kullanıyorum; ürettiği çıktıları doğrulayıp test etmeden projelerime aktarmıyorum.</p>
+
+          </div>
+
+          <div class="ai-visual reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.1s">
+            <canvas id="neuralCanvas" class="neural-canvas" aria-label="Yapay zekâ sinir ağı görselleştirmesi"></canvas>
+          </div>
+        </div>
+
+        <div class="ai-tools-section reveal-item" data-reveal="fade-up">
+          <h3 data-tr="ai.toolsTitle">Kullanılan Yapay Zekâ Araçları</h3>
+          <div class="ai-tools-grid" aria-label="Kullanılan Yapay Zekâ Araçları">
+            <button class="ai-tool card" type="button" data-tool="chatgpt"><span class="ai-tool-icon-shell" aria-hidden="true"><img class="ai-tool-icon" src="assets/icons/chatgpt.svg" alt=""></span><span class="ai-tool-name">ChatGPT</span></button>
+            <button class="ai-tool card" type="button" data-tool="codex"><span class="ai-tool-icon-shell" aria-hidden="true"><img class="ai-tool-icon" src="assets/icons/codex.svg" alt=""></span><span class="ai-tool-name">OpenAI Codex</span></button>
+            <button class="ai-tool card" type="button" data-tool="claude"><span class="ai-tool-icon-shell" aria-hidden="true"><img class="ai-tool-icon" src="assets/icons/claude.svg" alt=""></span><span class="ai-tool-name">Claude</span></button>
+            <button class="ai-tool card" type="button" data-tool="cursor"><span class="ai-tool-icon-shell" aria-hidden="true"><img class="ai-tool-icon" src="assets/icons/cursor.svg" alt=""></span><span class="ai-tool-name">Cursor</span></button>
+            <button class="ai-tool card" type="button" data-tool="kilo"><span class="ai-tool-icon-shell" aria-hidden="true"><img class="ai-tool-icon" src="assets/icons/kilo-code-mark.png" alt=""></span><span class="ai-tool-name">Kilo Code</span></button>
+            <button class="ai-tool card" type="button" data-tool="ollama"><span class="ai-tool-icon-shell" aria-hidden="true"><img class="ai-tool-icon" src="assets/icons/ollama.svg" alt=""></span><span class="ai-tool-name">Ollama</span></button>
+            <button class="ai-tool card" type="button" data-tool="vscode"><span class="ai-tool-icon-shell" aria-hidden="true"><img class="ai-tool-icon" src="assets/icons/vscode.svg" alt=""></span><span class="ai-tool-name">VS Code AI araçları</span></button>
+          </div>
+          <p id="ai-tool-detail" class="ai-tool-detail" aria-live="polite"></p>
+        </div>
+
+        <div class="ai-workflow reveal-item" data-reveal="fade-up">
+          <h4 data-tr="ai.areasTitle">Yapay Zekâ Çalışma Akışı</h4>
+          <div class="workflow-line" aria-label="Yapay zekâ çalışma akışı">
+            <div class="workflow-step reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.1s">
+              <div class="step-marker">1</div>
+              <span class="step-label" data-tr="ai.workflow1">Problem Analysis</span>
+            </div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.2s">
+              <div class="step-marker">2</div>
+              <span class="step-label" data-tr="ai.workflow2">Research</span>
+            </div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.3s">
+              <div class="step-marker">3</div>
+              <span class="step-label" data-tr="ai.workflow3">AI Assistance</span>
+            </div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.4s">
+              <div class="step-marker">4</div>
+              <span class="step-label" data-tr="ai.workflow4">Development</span>
+            </div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.5s">
+              <div class="step-marker">5</div>
+              <span class="step-label" data-tr="ai.workflow5">Testing</span>
+            </div>
+            <div class="workflow-connector"></div>
+            <div class="workflow-step reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.6s">
+              <div class="step-marker">6</div>
+              <span class="step-label" data-tr="ai.workflow6">Final Solution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="career-goals" class="section" aria-label="Kariyer Hedefleri">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="careerGoals.title">Kariyer Hedefleri</h2>
+          <p data-tr="careerGoals.subtitle">İşe alımda hedeflediğim alanlar</p>
+        </div>
+
+        <div class="career-grid reveal-item" data-reveal="fade-up">
+          <div class="career-card card reveal-item" data-reveal="fade-up" role="listitem">
+            <span class="career-number">01</span>
+            <span data-tr="careerGoals.items1">IT Support &amp; Help Desk</span>
+          </div>
+          <div class="career-card card reveal-item" data-reveal="fade-up" role="listitem">
+            <span class="career-number">02</span>
+            <span data-tr="careerGoals.items2">L1 Technical Support</span>
+          </div>
+          <div class="career-card card reveal-item" data-reveal="fade-up" role="listitem">
+            <span class="career-number">03</span>
+            <span data-tr="careerGoals.items3">Live Chat &amp; Ticket Support</span>
+          </div>
+          <div class="career-card card reveal-item" data-reveal="fade-up" role="listitem">
+            <span class="career-number">04</span>
+            <span data-tr="careerGoals.items4">Software &amp; ERP Support</span>
+          </div>
+          <div class="career-card card reveal-item" data-reveal="fade-up" role="listitem">
+            <span class="career-number">05</span>
+            <span data-tr="careerGoals.items5">Customer Support</span>
+          </div>
+          <div class="career-card card reveal-item" data-reveal="fade-up" role="listitem">
+            <span class="career-number">06</span>
+            <span data-tr="careerGoals.items6">Gaming &amp; Player Support</span>
+          </div>
+          <div class="career-card card reveal-item" data-reveal="fade-up" role="listitem">
+            <span class="career-number">07</span>
+            <span data-tr="careerGoals.items7">Chat Support Specialist</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-label="Projelerim">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="projects.title">Projelerim</h2>
+          <p data-tr="projects.subtitle">Profesyonel proje vitrinim</p>
+        </div>
+
+        <div class="projects-filter reveal-item" data-reveal="fade-up" role="toolbar" aria-label="Proje filtresi">
+          <button class="filter-btn active" data-filter="all" data-tr="projects.categories.all" aria-pressed="true">Tümü</button>
+          <button class="filter-btn" data-filter="web" data-tr="projects.categories.web" hidden>Web Development</button>
+          <button class="filter-btn" data-filter="it" data-tr="projects.categories.it">IT Support</button>
+          <button class="filter-btn" data-filter="ai" data-tr="projects.categories.ai" hidden>Artificial Intelligence</button>
+          <button class="filter-btn" data-filter="apps" data-tr="projects.categories.apps" hidden>Applications</button>
+          <button class="filter-btn" data-filter="game" data-tr="projects.categories.game" hidden>Game Development</button>
+          <button class="filter-btn" data-filter="other" data-tr="projects.categories.other" hidden>Diğer Projeler</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" role="grid" aria-label="Projeler"></div>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-label="Eğitim">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="education.title">Eğitim</h2>
+          <p data-tr="education.subtitle">Eğitim ve belgeler</p>
+        </div>
+
+        <div class="education-grid reveal-item" data-reveal="fade-up">
+          <div class="edu-card card edu-card--certificate">
+            <div class="edu-card-content">
+              <div class="edu-institution" data-tr="education.institution">BilgeAdam Akademi</div>
+              <div class="edu-program" data-tr="education.program">Front-End Development</div>
+              <p data-tr="education.completed">3 Eylül 2023 · Katılım Sertifikası</p>
+              <div class="edu-hours" data-counter="200" data-counter-suffix-tr=" Saat" data-counter-suffix-en=" Hours"></div>
+              <div class="edu-topics">
+                <h4 data-tr="education.topicsTitle">Eğitim Kapsamı</h4>
+                <div class="edu-topic-list">
+                  <span class="edu-topic-item">HTML5</span>
+                  <span class="edu-topic-item">CSS3</span>
+                  <span class="edu-topic-item" data-tr="education.basicJavaScript">Temel JavaScript</span>
+                  <span class="edu-topic-item">Front-End Development</span>
+                </div>
+              </div>
+            </div>
+            <figure class="edu-certificate" role="img" aria-label="BilgeAdam Akademi Front-End Development katılım sertifikası" data-tr-aria-label="education.certificateAlt">
+              <img src="assets/images/bilgeadam-certificate.png" alt="">
+            </figure>
+          </div>
+        </div>
+        <div class="edu-card card reveal-item" data-reveal="fade-up" style="margin-top:1.5rem">
+          <div class="edu-institution">Etimesgut Şehit Salih Helvacı Ticaret Mesleki ve Teknik Anadolu Lisesi</div>
+          <div class="edu-program" data-tr="education.highSchoolProgram">Muhasebe ve Finansman</div>
+          <p data-tr="education.highSchoolDate">2019 – 2023 · Lise diploması</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-label="İletişim">
+      <div class="container">
+        <div class="section-header reveal-item" data-reveal="fade-up">
+          <h2 data-tr="contact.title">İletişim</h2>
+          <p data-tr="contact.subtitle">Bana ulaşın</p>
+        </div>
+
+        <div class="contact-grid reveal-item" data-reveal="fade-up">
+          <div class="contact-info">
+            <h3 data-tr="contact.linkedin">LinkedIn</h3>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M20.45 20.45h-3.55v-5.56c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 9h3.56v11.45H3.56V9ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/></svg>
+              </div>
+              <div class="contact-item-content">
+                <h4>Yağız Özdemir</h4>
+                <a href="https://www.linkedin.com/in/yağız-özdemir-2a224a31a/" target="_blank" rel="noopener noreferrer">linkedin.com/in/yağız-özdemir-2a224a31a/</a>
+              </div>
+            </div>
+
+            <h3 data-tr="contact.github">GitHub</h3>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.69 1.14 1.69 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.53.23 2.67.11 2.95.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.53.4.35.76 1.03.76 2.08v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              </div>
+              <div class="contact-item-content">
+                <h4>yagozdemir</h4>
+                <a href="https://github.com/Yagozdemir" target="_blank" rel="noopener noreferrer">github.com/Yagozdemir</a>
+              </div>
+            </div>
+
+            <h3 data-tr="contact.email">E-posta</h3>
+            <div class="contact-item" id="contact-email">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              </div>
+              <div class="contact-item-content">
+                <h4>yagozdemir0@gmail.com</h4>
+                <a href="mailto:yagozdemir0@gmail.com" data-tr="contact.sendEmail">E-posta gönder</a>
+                <button id="copy-email" type="button" class="copy-email" data-tr="contact.copyEmailAction" data-tr-aria-label="contact.copyEmail" aria-label="E-posta adresini kopyala">Adresi kopyala</button>
+                <span id="copy-email-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <h3 data-tr="contact.location">Konum</h3>
+            <div class="contact-item">
+              <div class="contact-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </div>
+              <div class="contact-item-content">
+                <h4>Ankara, Türkiye</h4>
+                <p data-tr="contact.workPreferenceValue">Ankara / Remote</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="contact-card card reveal-item" data-reveal="fade-up" style="--reveal-delay: 0.2s">
+            <h3 data-tr="contact.downloadCV">CV İndir</h3>
+            <a href="assets/documents/cv.pdf" download class="btn btn-primary" id="cv-download-card" style="display: none;">
+              <span data-text-content="contact.downloadCV">CV İndir</span> <span class="btn-arrow">→</span>
+            </a>
+            <p id="cv-missing-msg" data-tr="contact.cvMissing" style="color:var(--text-secondary);font-size:0.875rem;margin-top:0.5rem;">CV dosyası şu anda kullanılamıyor.</p>
+          </div>
+        </div>
+        <p class="contact-closing reveal-item" data-reveal="fade-up" data-tr="contact.closing">Let's Build Something Meaningful.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <a href="#" class="logo footer-logo" aria-label="yagozdemir — Ana sayfa"><span class="logo-wordmark"><span class="logo-accent">y</span>agozdemir</span></a>
+      <p data-tr="footer.rights">© 2026 Yağız Özdemir. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" aria-label="Sayfanın başına dön" title="Başa dön">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+  </button>
+
+  <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Kapat">×</button>
+      <div class="modal-inner">
+        <div class="modal-image" id="modal-image"></div>
+        <div class="modal-text">
+          <span class="modal-category" id="modal-category"></span>
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+          <div class="modal-tech" id="modal-tech"></div>
+          <div class="modal-status" id="modal-status"></div>
+          <div class="modal-actions">
+            <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+            <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Canlı Demo</a>
+          </div>
+          <div class="modal-details" id="modal-details"></div>
+          <div class="modal-ai" id="modal-ai"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" onerror="window.gsapLoadFailed=true"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" onerror="window.gsapLoadFailed=true"></script>
+  <script src="js/config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/neural-network.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

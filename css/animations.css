@@ -1,0 +1,79 @@
+/* ========================================
+   PORTFOLIO V3.0 — ANIMATIONS CSS
+   Reveal Animations & Keyframes
+   ======================================== */
+
+/* ===== Reveal Items ===== */
+.reveal-item {
+  opacity: 1;
+  visibility: visible;
+}
+
+.reveal-item.gsap-ready {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.reveal-item.gsap-ready[data-reveal="fade-up"] {
+  transform: translateY(30px);
+}
+
+.reveal-item.gsap-ready[data-reveal="fade-up"].revealed {
+  transform: translateY(0);
+}
+
+/* ===== Project Card Reveal ===== */
+.project-card.reveal-item.gsap-ready {
+  transform: translateY(40px);
+}
+
+.project-card.reveal-item.gsap-ready.revealed {
+  transform: translateY(0);
+}
+
+/* ===== Keyframes ===== */
+@keyframes float-glow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 40px) scale(0.9); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slide-in-from-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-from-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ===== Mask Animation Utilities ===== */
+.mask-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* ===== Stagger Children ===== */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.stagger-children.revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s var(--transition-spring), transform 0.6s var(--transition-spring);
+}
+
+.stagger-children.revealed > *:nth-child(1) { transition-delay: 0.1s; }
+.stagger-children.revealed > *:nth-child(2) { transition-delay: 0.2s; }
+.stagger-children.revealed > *:nth-child(3) { transition-delay: 0.3s; }
+.stagger-children.revealed > *:nth-child(4) { transition-delay: 0.4s; }
+.stagger-children.revealed > *:nth-child(5) { transition-delay: 0.5s; }
+.stagger-children.revealed > *:nth-child(6) { transition-delay: 0.6s; }
+.stagger-children.revealed > *:nth-child(7) { transition-delay: 0.7s; }

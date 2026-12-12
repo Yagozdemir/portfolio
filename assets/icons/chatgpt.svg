@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">ChatGPT</title>
+  <g stroke="#10A37F" stroke-width="3.2" stroke-linecap="round">
+    <path d="M24 7.5c4.2-2.4 9.3-.9 11.7 3.3l1.2 2.1a8.6 8.6 0 0 1 8.1 12.5l-1.2 2.1a8.6 8.6 0 0 1-8.1 12.5h-2.4a8.6 8.6 0 0 1-14.1 0h-2.4a8.6 8.6 0 0 1-8.1-12.5l1.2-2.1a8.6 8.6 0 0 1 0-16.2l2.1-1.2A8.6 8.6 0 0 1 24 7.5Z"/>
+    <path d="m16.2 14 15.6 9v11M31.8 14l-15.6 9v11M9.3 18l15.6 9 9.5-5.5"/>
+  </g>
+</svg>

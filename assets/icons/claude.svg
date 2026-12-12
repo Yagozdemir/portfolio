@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Claude</title>
+  <g stroke="#D97757" stroke-width="2.8" stroke-linecap="round">
+    <path d="M24 4v13M24 31v13M4 24h13M31 24h13"/>
+    <path d="m9.9 9.9 9.2 9.2m9.8 9.8 9.2 9.2m0-28.2-9.2 9.2m-9.8 9.8-9.2 9.2"/>
+    <path d="m15.1 5.2 4.5 12.2m9 13.2 4.5 12.2M5.2 15.1l12.2 4.5m13.2 9 12.2 4.5M32.9 5.2l-4.5 12.2m-9 13.2-4.5 12.2m28.9-27.7-12.2 4.5m-13.2 9L5.2 32.9"/>
+  </g>
+  <circle cx="24" cy="24" r="2.8" fill="#D97757"/>
+</svg>

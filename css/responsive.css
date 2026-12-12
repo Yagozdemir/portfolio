@@ -1,0 +1,335 @@
+/* ========================================
+   PORTFOLIO V3.0 — RESPONSIVE CSS
+   Media Queries for All Screen Sizes
+   ======================================== */
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .nav-links { gap: 1.5rem; }
+  .nav-link { font-size: 0.875rem; }
+}
+
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: flex; }
+  .about-grid,
+  .ai-grid,
+  .education-grid,
+  .edu-card--certificate,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-visual,
+  .ai-visual {
+    order: -1;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    min-height: auto;
+    padding: 3rem 1rem;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-visual {
+    justify-content: center;
+  }
+
+  .tech-ecosystem { width: min(450px, 88vw); }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-meta {
+    justify-content: center;
+  }
+
+  .hero-social {
+    justify-content: center;
+  }
+
+  .hero-name {
+    font-size: 3rem;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bento-item.wide,
+  .bento-item.tall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .workflow-line {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .workflow-step {
+    margin-right: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .workflow-connector {
+    width: 2px;
+    height: 60px;
+    margin: 0;
+    background: linear-gradient(0deg, transparent, var(--accent), transparent);
+    background-size: 100% 200%;
+    animation-name: workflow-data-flow-vertical;
+  }
+
+  @keyframes workflow-data-flow-vertical {
+    from { background-position: 0 100%; }
+    to { background-position: 0 -100%; }
+  }
+
+  .career-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workflow-connector { animation: none; }
+  }
+
+  .modal-inner {
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+
+  .modal-image {
+    width: 100%;
+    height: 200px;
+  }
+
+  .timeline {
+    padding-left: 2.5rem;
+  }
+
+  .timeline-marker {
+    left: -2.25rem;
+  }
+
+  .home-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-actions {
+    margin-left: 0.5rem;
+    gap: 0.5rem;
+  }
+
+  .hero-name {
+    font-size: 2.5rem;
+  }
+
+  .bento-grid {
+    grid-auto-rows: minmax(0, auto);
+    gap: 1rem;
+  }
+
+  .bento-grid.extra-skills {
+    margin-top: 1rem;
+  }
+
+  .skill-category {
+    height: auto;
+  }
+
+  .hero-title-wrap,
+  .title-masked {
+    min-height: 2.5em;
+    height: 2.5em;
+  }
+
+  .mask-word {
+    font-size: clamp(1rem, 4vw, 1.35rem);
+    line-height: 1.25;
+  }
+
+  .section {
+    padding: 4rem 1rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .hero-image-wrap {
+    max-width: 320px;
+    height: 320px;
+  }
+
+  .ai-visual {
+    height: 320px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .career-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .edu-card,
+  .contact-card {
+    padding: 1.5rem;
+  }
+
+  .timeline-item {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container, .hero-inner, .hero-grid, .about-grid, .about-text, .about-visual,
+  .education-grid, .contact-grid, .project-card-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .about-text, .info-value, .contact-item-content, .project-card-content {
+    overflow-wrap: anywhere;
+  }
+
+  .info-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .info-label {
+    min-width: 0;
+  }
+
+  .hero-grid { padding-inline: 0; }
+  .orbit-ring { max-width: 85%; max-height: 85%; }
+  .hero-name {
+    font-size: 2rem;
+  }
+
+  .tech-ecosystem {
+    width: min(100%, 360px);
+  }
+
+  .bento-icon {
+    margin-bottom: 1rem;
+  }
+
+  .mask-word {
+    font-size: 1.125rem;
+  }
+
+  .hero-badge {
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .section {
+    padding: 3rem 1rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.75rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .hero-actions .btn {
+    min-width: auto;
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .home-card {
+    padding: 1.5rem;
+  }
+
+  .skill-category {
+    padding: 1.5rem;
+  }
+
+  .bento-grid:not(.extra-skills) > .skill-category {
+    min-height: 520px;
+  }
+
+  .bento-grid.extra-skills > .skill-category {
+    min-height: 314px;
+  }
+
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    width: 95%;
+    margin: 1rem;
+  }
+
+  .modal-close {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .cursor-dot,
+  .cursor-outline {
+    display: none !important;
+  }
+
+  .timeline-marker {
+    left: -2rem;
+    width: 20px;
+    height: 20px;
+  }
+
+  .timeline-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-grid {
+    gap: 6rem;
+  }
+
+  .hero-name {
+    font-size: 5rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .hero-name {
+    font-size: 6rem;
+  }
+
+  .bg-glow {
+    filter: blur(60px);
+  }
+
+  .glow-1 {
+    width: 700px;
+    height: 700px;
+  }
+
+  .glow-2 {
+    width: 800px;
+    height: 800px;
+  }
+}
