@@ -180,13 +180,6 @@ const UI = (() => {
       if (typeof value === "string") el.setAttribute("aria-label", value);
     });
 
-    const responsibilities = t.experience && t.experience.responsibilities;
-    if (responsibilities) {
-      document.querySelectorAll(".timeline-responsibilities li").forEach((el, index) => {
-        if (responsibilities[index]) el.textContent = responsibilities[index];
-      });
-    }
-
     // Update text-only spans inside buttons with SVGs (data-text-content)
     // This prevents wiping SVG icons inside buttons
     document.querySelectorAll("[data-text-content]").forEach(el => {
