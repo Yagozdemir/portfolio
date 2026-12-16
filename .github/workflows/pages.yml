@@ -32,7 +32,6 @@ jobs:
       - run: npm run build
         working-directory: liquid-future
         env:
-          NEXT_PUBLIC_BASE_PATH: /portfolio
           NEXT_TELEMETRY_DISABLED: 1
       - run: cp robots.txt sitemap.xml liquid-future/out/
       - uses: actions/upload-pages-artifact@v4

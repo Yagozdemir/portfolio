@@ -43,7 +43,7 @@ export function answer(input:string,en:boolean,profile:Profile,previous?:Topic):
   if(topic){
     const links:[string,string][]=[];
     if(topic==="desk")links.push(["Demo","https://yagozdemir.github.io/DeskFlow/"]);
-    if(topic!=="robot")links.push(["GitHub",profile.github+"/"+(topic==="site"?"portfolio":titles[topic])]);
+    if(topic!=="robot")links.push(["GitHub",profile.github+"/"+(topic==="site"?"yagozdemir.github.io":titles[topic])]);
     let text=tech?stacks[topic][lang]:descriptions[topic][lang];
     if(demo||repo){
       if(topic==="robot")text=say("Oyun geliştirme aşamasında. Şu anda paylaşabileceğim bir oyun ya da kaynak kodu bağlantısı yok.","The game is in development. There is no published game or source link in the portfolio.");
