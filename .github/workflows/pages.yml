@@ -1,0 +1,52 @@
+name: Publish portfolio
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'liquid-future/**'
+      - '.github/workflows/pages.yml'
+      - 'robots.txt'
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: liquid-future/package-lock.json
+      - run: npm ci
+        working-directory: liquid-future
+      - run: npm run build
+        working-directory: liquid-future
+        env:
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+          NEXT_TELEMETRY_DISABLED: 1
+      - run: cp robots.txt sitemap.xml liquid-future/out/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: liquid-future/out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

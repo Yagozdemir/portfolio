@@ -1,0 +1,79 @@
+.lost {min-height:100dvh;display:grid;align-items:center;padding:var(--lf-gutter);background:radial-gradient(ellipse at 84% 40%,#143b70,#030b1c 75%)}
+.lost img {margin-bottom:8vh}
+.lab-view {width:min(94vw,940px)}
+.quick-lab {max-width:26rem;margin-top:clamp(14px,3vh,28px)}
+.cases,.quick-result {display:flex;align-items:center;gap:8px}
+.cases button {padding:0 1rem;height:44px;border:1px solid #334b70;background:#071329b8;font:500 .9rem var(--font-body)}
+.cases button[aria-pressed=true] {background:#b4e3ff;color:#071329;border-color:#b4e3ff}
+.cases button:hover,.cases button:focus-visible {border-color:#a4e1ff}
+.quick-result {margin-top:16px;flex-wrap:wrap;font:13px/1.5 var(--lf-mono);color:#d5e8ff}
+.quick-result strong {font-weight:500}
+.quick-lab .lf-links {margin-top:14px}
+.lf-experience[data-phase="4"] .lf-world {opacity:.9}
+@media(max-width:720px){
+  .lf-nav button {min-width:0;font-size:clamp(.54rem,2.6vw,.72rem)}
+  .cases button {font-size:.79rem;flex:1;padding:0 .25rem;white-space:nowrap}
+  .quick-result {font-size:11px;gap:3px 10px;margin-top:10px}
+  .quick-lab .lf-links {margin-top:8px}
+  .lf-copy[data-phase="4"] .lf-description {margin-top:10px}
+}
+@media(max-height:620px){
+  .quick-lab {margin-top:10px}
+  .quick-result,.quick-lab .lf-links {margin-top:6px}
+  .cases button {height:36px}
+}
+@media(max-height:480px){
+  .lf-copy[data-phase="4"] .lf-description {display:none}
+  .lf-nav {gap:0}
+  .lf-nav button {min-height:36px}
+}
+.lab-view,.activity,.skill-line {color:#d4e2f8}
+.lab-layout {display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(16px,3vw,48px);align-items:center;margin:26px 0}
+.lab svg {display:block;width:100%;cursor:crosshair;background:radial-gradient(ellipse at 52% 58%,#112f57,#07152a);border-radius:6px}
+.lab-status,.legend,.lab-options,.repo button,.commits a {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lab-status {font-size:.94rem;margin-bottom:10px}
+.legend {font:12px var(--lf-mono);margin-top:10px}
+.lab-input {font-size:.92rem}
+.lab-input label {display:block;margin-bottom:14px}
+.lab-input b {float:right;color:#99defe}
+.lab-input input {display:block;width:100%;margin:4px 0;accent-color:#95dcff;height:32px;cursor:pointer}
+.lab-options {margin-top:8px}
+.lab-options button {min-height:42px;flex:1;background:transparent;border:1px solid var(--lf-line);font:13px var(--lf-mono)}
+.lab-options button[aria-pressed=true],.exploration button:first-child {background:#9bdeff;color:#06152c}
+.lab summary {cursor:pointer;color:#9bdeff;padding:10px 0}
+.lab details {border-top:1px solid var(--lf-line)}
+.lab details p,.activity p,.skill-line p {font-size:.94rem;color:#bccfe9}
+.skill-line,.repo {border-top:1px solid var(--lf-line);padding:16px 0}
+.skill-line h3 {font:600 1.13rem var(--font-display);margin:0}
+.skill-line p {margin:8px 0}
+.skill-line small,.repo small,.repo time,.commits code {font:12px/1.5 var(--lf-mono);color:#95d9ff}
+.repo button,.repo-link {color:inherit;background:none;border:none;padding:0}
+.repo button {width:100%;text-align:left;min-height:40px}
+.repo button strong {flex:1;overflow-wrap:anywhere}
+.repo time {color:#b1bbcc}
+.repo-link {display:flex;align-items:center;min-height:40px;font:500 .9rem var(--font-body);color:#a7deff}
+.repo-link::before {content:"";width:7px;height:7px;border-radius:50%;background:#9cdcff;box-shadow:0 0 12px #68baff;margin-right:10px}
+.commits a {font-size:.88rem;padding:8px 0;justify-content:flex-start}
+.commits span {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.commits a:hover,.repo button:hover,.repo-link:hover {color:#fff;text-decoration:underline}
+@media(max-width:720px){
+  .lab-layout {grid-template-columns:1fr;margin:14px 0}
+  .lab-input label {margin-bottom:6px}
+  .lab p,.lab details p {font-size:.85rem}
+  .repo button {display:grid;grid-template-columns:1fr auto}
+  .repo small,.repo time,.legend {font-size:11px}
+  .lf-copy[data-phase="3"] .lf-project-rail {margin-top:10px}
+  .lf-copy[data-phase="3"] .lf-project-card {min-height:clamp(52px,8dvh,76px)}
+  .lf-copy[data-phase="1"] .lf-description {font-size:clamp(.83rem,3.65vw,1rem)}
+}
+@media(max-height:480px){
+  .lf-copy[data-phase="3"] .lf-project-rail {margin:0}
+  .lf-copy[data-phase="3"] .lf-project-card {min-height:4rem}
+  .lf-copy[data-phase="3"] .repo-link {min-height:30px}
+  .lf-copy[data-phase="1"] .lf-description {max-width:100%;font-size:.8rem}
+}
+@media(max-width:350px){
+  .lab-options {gap:3px}
+  .lab-options button {font-size:11px}
+  .legend {gap:3px;font-size:10px}
+}
