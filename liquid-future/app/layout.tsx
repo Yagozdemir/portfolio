@@ -3,6 +3,7 @@ import "./globals.css";
 import "./experience.css";
 import "./lab.css";
 import "./chat.css";
+import "./scenes.css";
 
 export const metadata: Metadata = {
   title: "yagozdemir",

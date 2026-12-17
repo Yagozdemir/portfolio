@@ -6,11 +6,11 @@ import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
-import Network from "./Network";
+import Network, {positions as networkNodes} from "./Network";
 import type {Experiment} from "./Lab";
-import {cuts} from "./timeline";
+import {cuts,transitionWidth} from "./timeline";
 
-type Props = { model:Experiment; progress: number; reducedMotion: boolean };
+type Props = { model:Experiment; progress: number; reducedMotion: boolean; onReady:()=>void };
 
 const step = THREE.MathUtils.smoothstep;
 
@@ -57,6 +57,8 @@ function glyphShapes(){
 
 
 const blue = "#72caff";
+const bridgeCount = 36;
+const pinAngles = [0,Math.PI/2,Math.PI,Math.PI*1.5];
 
 function Label({value,width,height}:{value:string;width:number;height:number}){
   const texture = useMemo(()=>{
@@ -85,7 +87,7 @@ function Chip(){
       <meshStandardMaterial color="#0b244d" metalness={.58} roughness={.35}/>
     </RoundedBox>
     <group position-z={.27}><Label value="AI" width={1.24} height={1}/></group>
-    {[0,1,2,3].map(side=><group key={side} rotation-z={side*Math.PI/2}>
+    {pinAngles.map(angle=><group key={angle} name="chip-pins" rotation-z={angle}>
       {Array.from({length:9},(_,i)=><group key={i} position-x={(i-4)*.18}>
         <mesh position-y={1.07}><boxGeometry args={[.085,.27,.075]}/><meshStandardMaterial color="#a1cbf4" metalness={.88} roughness={.21}/></mesh>
         <mesh position-y={1.4}><boxGeometry args={[.012,.44,.01]}/><meshBasicMaterial color="#4282bf"/></mesh>
@@ -148,9 +150,45 @@ function Plane(){
   </group>)}</>;
 }
 
-function Journey({progress:p,model}:Props){
+function sceneAnchor(group:THREE.Object3D,scene:number,i:number,out:THREE.Vector3,sources:THREE.Vector2[][]){
+  switch(scene){
+    case 0:{
+      const blade=i%3;
+      const point=sources[blade][Math.floor(i/3)];
+      return group.children[blade].localToWorld(out.set(point.x,point.y,.25));
+    }
+    case 1:
+      return group.children[4+Math.floor(i/9)].children[i%9].localToWorld(out.set(0,1.07,0));
+    case 2:{
+      const branch=group.children[1] as THREE.Mesh<THREE.TubeGeometry>;
+      branch.geometry.parameters.path.getPoint(i/(bridgeCount-1),out);
+      return group.localToWorld(out);
+    }
+    case 3:
+      return group.children[i%3].localToWorld(out.set(((i%4)-1.5)*.67,(Math.floor(i/12)-1)*.52,.055));
+    case 4:
+      return group.children[0].localToWorld(out.copy(networkNodes[i%networkNodes.length]));
+    default:{
+      const edge=(Math.floor(i/2)+1)/19;
+      return group.children[i%2].localToWorld(out.set(1.78-3.33*edge,(i%2===1?1:-1)*1.27*edge,0));
+    }
+  }
+}
+
+function Journey({progress:p,model,onReady}:Props){
+  const drawn=useRef(false);
   const rig=useRef<THREE.Group>(null!);
   const shapes=useMemo(glyphShapes,[]);
+  const bridge=useRef<THREE.InstancedMesh>(null!);
+  const fragments=useMemo(()=>{
+    const sources=shapes.map(shape=>shape.getSpacedPoints(12));
+    return {
+      sources,
+      start:new THREE.Vector3(),target:new THREE.Vector3(),
+      heading:new THREE.Vector3(),forward:new THREE.Vector3(0,0,1),
+      piece:new THREE.Object3D(),
+    };
+  },[shapes]);
   const print=useMemo(codePrint,[]);
   const gl=useThree(s=>s.gl);
   const scene=useThree(s=>s.scene);
@@ -173,35 +211,57 @@ function Journey({progress:p,model}:Props){
   },[scene,gl,print]);
 
   useFrame(({camera,size,clock},dt)=>{
+    if(!drawn.current){
+      drawn.current=true;
+      requestAnimationFrame(onReady);
+    }
     const t=clock.elapsedTime;
     const aspect=size.width/size.height;
     const mobile=size.width<=720;
     const mouse=cursor.current.lerp(aim.current,1-Math.exp(-dt*4));
     const groups=rig.current.children;
-    const path=cuts.reduce((v,c)=>v+step(p,c-.062,c+.062),0);
-    camera.position.set(.15*mouse.x,.12*mouse.y,6-path*3.4);
-    camera.lookAt(0,0,camera.position.z-6);
+    const path=cuts.reduce((v,c)=>v+step(p,c-transitionWidth,c+transitionWidth),0);
+    const bend=Math.sin(Math.PI*2*path);
+    const crossing=Math.sin(Math.PI*path)**2;
+    const side=Math.floor(path)%2===0?1:-1;
+    camera.position.set(.15*mouse.x+(mobile ? .08:.22)*bend+side*(mobile ? .17:.57)*crossing,
+      .12*mouse.y+.07*crossing,6-path*3.4-.37*crossing);
+    camera.lookAt(.11*bend-side*.22*crossing,-.08*crossing,camera.position.z-6);
+    camera.rotateZ(-bend*(mobile ? .012:.032));
+    const crossingIndex=cuts.findIndex(cut=>Math.abs(p-cut)<transitionWidth*1.18);
+    const cut=cuts[crossingIndex];
+    const assembling=crossingIndex>=0;
+    const first=assembling&&crossingIndex===0;
+    const transfer=assembling?step(p,cut-transitionWidth*1.18,cut+transitionWidth*1.18):0;
     groups.forEach((g,i)=>{
       const d=i-path, distance=Math.abs(d);
       g.visible=distance<.999;
-      if(!g.visible)return;
-      const fit=mobile?Math.min(.63*aspect,.355):Math.min(.79,.365*aspect);
-      const x=mobile?0:aspect*(i===3 ? .91:.77);
-      g.position.set(x+d*1.85*fit,(mobile?1.23:.05)+.04*Math.sin(t*1.23+i)+d*.68*fit,-3.4*i);
-      g.scale.setScalar(fit*(1-step(distance,.24,.97))*(i===3 ? .9:1));
+      const connected=assembling&&(i===crossingIndex||i===crossingIndex+1);
+      if(!g.visible&&!connected)return;
+      const fit=mobile?Math.min(.92*aspect,.56):Math.min(1.23,.59*aspect);
+      const heroTravel=step(p,.025,.124);
+      const x=mobile?0:aspect*[.94-.41*heroTravel,-.52,.51,.82,-.73,0][i];
+      const y=mobile?1.3:[.58-.13*heroTravel,.14,.4,.12,.2,.52][i];
+      g.position.set(x+d*2.25*fit,y+.05*Math.sin(t*1.23+i)+d*.9*fit,-3.4*i);
+      g.scale.setScalar(fit*(1-step(distance,.24,.97))*(i===0 ? .66+.47*heroTravel:i===3 ? .88:1));
       g.rotation.set(.12+.09*Math.sin(t*.7)+mouse.y*.36,
         -.25+.17*Math.sin(t*.46)+mouse.x*.46+d*1.24,.06+d*.45);
     });
     const [code,chip,history,work,,plane]=groups;
-    if(code.visible){
+    bridge.current.visible=assembling;
+    if(code.visible||first){
+      code.rotation.z -= .16;
       print.offset.y=.5-t*.026;
       code.children.forEach((part,i)=>{
-        part.position.set((i-1)*(.5*(1-step(t,0,1.6))+step(p,.065,.2)),.045*Math.sin(t+i),-.12);
+        const spread=step(p,.085,.167);
+        part.position.set((i-1)*(.5*(1-step(t,0,1.6))+.58*spread),.045*Math.sin(t+i)+spread*(i===1 ? .56:-.16),-.12+.85*spread);
+        part.rotation.y=(i-1)*(.22+.115*Math.sin(t*.8)+1.05*spread);
       });
     }
-    if(chip.visible){
+    if(chip.visible||first){
       chip.rotation.x+=.23;
       chip.rotation.z+=.18*Math.sin(t*.6)+p*1.4;
+      chip.children.slice(4,8).forEach(pins=>{pins.visible=!first||transfer>.93;});
       chip.children[8].children.forEach((dot,i)=>{
         const angle=Math.floor(i/3)*Math.PI/2;
         const u=((t*.62+i*.37)%1);
@@ -228,9 +288,35 @@ function Journey({progress:p,model}:Props){
       plane.rotation.y+=.32*Math.sin(t*.7);
       plane.children.forEach((wing,i)=>wing.rotation.x=(i?1:-1)*(.2+.95*(1-step(p,.81,.97))+.09*Math.sin(t*1.8)));
     }
+    if(assembling){
+      const from=groups[crossingIndex],to=groups[crossingIndex+1];
+      from.updateWorldMatrix(true,true);
+      to.updateWorldMatrix(true,true);
+      const {start,target,heading,forward,piece}=fragments;
+      for(let i=0;i<bridgeCount;i++){
+        sceneAnchor(from,crossingIndex,i,start,fragments.sources);
+        sceneAnchor(to,crossingIndex+1,i,target,fragments.sources);
+        const flight=step(transfer,(i%9)*.013,.89+(i%9)*.012);
+        const arc=Math.sin(Math.PI*flight);
+        piece.position.lerpVectors(start,target,flight);
+        piece.position.y+=arc*(.36+(i%4)*.14);
+        piece.position.z+=arc*(1.05+(i%3)*.14);
+        heading.subVectors(target,start).normalize();
+        piece.quaternion.setFromUnitVectors(forward,heading);
+        const envelope=step(transfer,0,.12)*(1-step(transfer,.91,1));
+        piece.scale.set(.067,.044,.10+.29*arc).multiplyScalar(envelope);
+        piece.updateMatrix();
+        bridge.current.setMatrixAt(i,piece.matrix);
+      }
+      bridge.current.instanceMatrix.needsUpdate=true;
+    }
   });
   return <>
     <directionalLight position={[2,4,5]} intensity={1.8} color="#cde8ff"/>
+    <instancedMesh ref={bridge} args={[undefined,undefined,bridgeCount]} frustumCulled={false} visible={false}>
+      <boxGeometry args={[1,1,1]}/>
+      <meshStandardMaterial color="#b7e7ff" emissive="#57acd4" emissiveIntensity={.64} metalness={.66} roughness={.26}/>
+    </instancedMesh>
     <group ref={rig}>
       <group>
         {shapes.map((shape,i)=><mesh key={i}>

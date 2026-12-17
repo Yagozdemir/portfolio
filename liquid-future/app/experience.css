@@ -1,16 +1,153 @@
 .intro {display:none}
 @media(prefers-reduced-motion:no-preference){
-  .intro {position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#030b1c;pointer-events:none;animation:depart 1.18s both}
-  .intro img,.intro span {grid-area:1/1}
-  .intro img {width:84px;animation:signature 1s both}
-  .intro span {font:14px var(--lf-mono);color:#9edbff;animation:scatter .74s .35s both;rotate:calc(var(--n)*20deg)}
-  @keyframes signature {0%{scale:.7;opacity:0}35%,55%{scale:1;opacity:1}100%{scale:1.18;opacity:0;filter:blur(8px)}}
-  @keyframes scatter {0%{opacity:0;transform:translateX(24px)}22%{opacity:.85}100%{transform:translateX(calc(120px + var(--n)*1.5vmin));opacity:0}}
-  @keyframes depart {0%,55%{opacity:1}100%{opacity:0;visibility:hidden}}
+  .lf-experience {--reveal-x:67%;--reveal-y:49%}
+  .intro {position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#10396a,#061938 45%,#030b1c 85%);animation:failOpen .3s 4s forwards}
+  .intro-mark {position:relative;display:grid;justify-items:center;gap:26px}
+  .intro-mark img {width:clamp(76px,10vw,124px);height:auto;animation:inkIn 1.05s both}
+  .intro-waves {position:absolute;width:100%;height:80%;mask-image:radial-gradient(ellipse 19% 32% at center,transparent 38%,black)}
+  .intro-waves path {stroke-dasharray:1;animation:trace 1s cubic-bezier(.4,0,.12,1) both}
+  .intro-waves path:nth-child(even) {animation-direction:normal;animation-name:traceBack}
+  .intro-line {width:110px;height:2px;overflow:hidden;background:#ffffff24}
+  .intro-line i {display:block;height:100%;background:linear-gradient(90deg,transparent,#86ddff,white,transparent);animation:scan 1.1s infinite ease-in-out}
+  .intro[data-leaving=true] {
+    mask-image:radial-gradient(circle farthest-corner at var(--reveal-x) var(--reveal-y),
+      transparent var(--opening),black calc(var(--opening) + 9%));
+    animation:liftCurtain .55s cubic-bezier(.64,.04,.18,1) forwards;
+    pointer-events:none;
+  }
+  .intro[data-leaving=true] .intro-waves {transform:scale(1.45);transform-origin:var(--reveal-x) var(--reveal-y);transition:transform .55s}
+  .intro[data-leaving=true] .intro-mark {transform:scale(.76);opacity:0;transition:transform .38s,opacity .35s}
+  @keyframes trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes traceBack {from{stroke-dashoffset:-1}to{stroke-dashoffset:0}}
+  @keyframes scan {from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+  @keyframes inkIn {from{clip-path:inset(100% 0 0);transform:scale(.8)}60%,to{clip-path:inset(0);transform:scale(1)}}
+  @keyframes failOpen {to{visibility:hidden;opacity:0}}
+  @keyframes liftCurtain {from{--opening:0%}to{--opening:104%}}
+  .lf-tide::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle farthest-corner at var(--reveal-x) var(--reveal-y),
+      transparent calc(var(--opening) - 7%),#8ddfff32 calc(var(--opening) - 2%),transparent calc(var(--opening) + 3%));
+    animation:signalWave 1.25s cubic-bezier(.16,.6,.32,1) both;
+  }
+  .lf-experience:has(.intro[data-leaving=false]) .lf-tide::before,
+  .lf-experience:has(.intro[data-leaving=false]) .lf-world canvas {animation-play-state:paused}
+  .lf-world canvas {
+    transform-origin:var(--reveal-x) var(--reveal-y);
+    animation:resolveWorld 1.15s cubic-bezier(.18,.72,.22,1) both;
+  }
+  @keyframes signalWave {from{--opening:0%;opacity:.9}to{--opening:104%;opacity:0}}
+  @keyframes resolveWorld {from{transform:scale(1.25);opacity:.32}to{transform:scale(1);opacity:1}}
+  @media(max-width:720px){
+    .lf-experience {--reveal-x:50%;--reveal-y:24%}
+  }
+  .lf-experience:has(.intro[data-leaving=false]) .lf-copy[data-phase="0"] .lf-title span {animation-play-state:paused}
+  .lf-nav button {transition:color .25s,transform .35s var(--lf-ease)}
+  .lf-copy > .lf-eyebrow {
+    transform:translateY(calc(var(--scene-offset,0)*-12px));
+    opacity:calc(1 - var(--scene-distance,0)*.38);
+  }
+  .lf-copy > .lf-title {
+    transform:translateY(calc(var(--scene-offset,0)*-16px));
+    opacity:calc(1 - var(--scene-distance,0)*.25);
+  }
+  .lf-copy > :is(.lf-description,.lf-links,.lf-project-rail,.repo-link,.quick-lab) {
+    transform:translateY(calc(var(--scene-offset,0)*-22px));
+    opacity:calc(1 - var(--scene-distance,0)*.43);
+  }
+  .lf-tide::after {
+    content:"";
+    position:absolute;
+    inset:-30% -18%;
+    background:linear-gradient(90deg,transparent calc(var(--scene-edge,50%) - 5%),var(--scene-accent) var(--scene-edge,50%),transparent calc(var(--scene-edge,50%) + 9%));
+    opacity:calc(var(--scene-travel,0)*.18);
+    mask-image:radial-gradient(ellipse 50% 45% at 65% 48%,black,transparent);
+  }
+  @media(max-height:620px){
+    .lf-copy > :is(.lf-eyebrow,.lf-title,.lf-description,.lf-links,.lf-project-rail,.repo-link,.quick-lab) {
+      transform:translateY(calc(var(--scene-offset,0)*-6px));
+    }
+  }
+  @media(min-width:721px){
+    .lf-nav button:is(:hover,:focus-visible) {transform:translateX(-6px);color:#bfeaff}
+    .lf-nav button:is(:hover,:focus-visible)::after {width:25px}
+  }
   .showcase .story,.showcase figure img {animation:project-in .6s cubic-bezier(.2,.7,.2,1) both}
   @keyframes project-in {from{opacity:0;transform:translateX(3vw) scale(.95)}}
 }
+@property --opening {
+  syntax:"<percentage>";
+  inherits:false;
+  initial-value:0%;
+}
 .lf-header {justify-content:flex-start}
+.hero-actions .hero-projects {
+  background:#a8dfff;
+  border-color:#a8dfff;
+  color:#06152c;
+  font-family:var(--font-body);
+  font-size:.9rem;
+  font-weight:700;
+  letter-spacing:0;
+  text-transform:none;
+}
+.hero-actions .hero-projects:hover {background:#e7f7ff;border-color:#e7f7ff}
+@media(max-width:380px){
+  .hero-actions :is(a,button) {padding-inline:.5rem;font-size:.63rem;letter-spacing:.02em}
+  .hero-actions .hero-projects {font-size:.8rem}
+}
+.lf-reduced .lf-copy {bottom:auto}
+.lf-copy[data-phase="3"] {width:min(49vw,42rem)}
+.lf-copy[data-phase="3"] .lf-description {display:none}
+.lf-copy[data-phase="3"] .lf-project-rail {
+  display:grid;
+  gap:0;
+  padding:0;
+  overflow:visible;
+  border-bottom:1px solid var(--lf-line);
+}
+.lf-copy[data-phase="3"] .lf-project-card {
+  display:grid;
+  grid-template-columns:clamp(60px,9vw,124px) minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(9px,1.45vw,21px);
+  padding:7px 10px 7px 0;
+  min-height:0;
+  border:0;
+  border-top:1px solid var(--lf-line);
+  border-radius:0;
+  background:transparent;
+  overflow:visible;
+}
+.lf-copy[data-phase="3"] .lf-project-card::before,
+.lf-copy[data-phase="3"] .lf-project-card::after {display:none}
+.lf-copy[data-phase="3"] .lf-project-card img {
+  position:static;
+  width:100%;
+  height:clamp(38px,7.8dvh,68px);
+  border-radius:3px;
+  transform:none;
+}
+.project-label {display:grid;gap:3px;min-width:0}
+.lf-project-card .project-label strong {font-size:clamp(.94rem,1.48vw,1.3rem)}
+.lf-project-card .project-label small {
+  font:.81rem/1.35 var(--font-body);
+  text-transform:none;
+  letter-spacing:0;
+  color:#b4c7e4;
+}
+.project-arrow {color:var(--lf-accent);font-size:1.15rem}
+.lf-copy[data-phase="3"] .lf-project-card:is(:hover,:focus-visible) {background:#9bbcff15}
+@media(max-width:720px){
+  .lf-copy[data-phase="3"] {width:var(--lf-copy-width)}
+  .lf-project-card .project-label small {font-size:.72rem}
+}
+.lf-reduced .lf-copy[data-phase="3"] {width:auto}
+@media(prefers-reduced-motion:no-preference){
+  .project-arrow {transition:transform .24s ease}
+  .lf-project-card:is(:hover,:focus-visible) .project-arrow {transform:translate(3px,-3px)}
+}
 .lf-brand {margin-right:auto}
 .local-time {color:#b7cbe2;font-variant-numeric:tabular-nums}
 .terminal-trigger,.terminal button:not(.lf-close),.showcase button {background:none;border:none;font:inherit;color:inherit;cursor:pointer}

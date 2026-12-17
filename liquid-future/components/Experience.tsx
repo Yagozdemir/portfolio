@@ -11,9 +11,14 @@ import Chat from "./Chat";
 import {Lab, QuickLab, Skills, useLab} from "./Lab";
 import {Terminal,LocalTime,CopyMail} from "./Tools";
 import LiquidWorld from "./LiquidWorld";
+import Intro from "./Intro";
 
-import {cuts,stops,last} from "./timeline";
+import {cuts,stops,last,sceneOffset,sceneWipe} from "./timeline";
 const projects = ["WebScope", "DeskFlow", "Build a Rescue Robot"];
+const projectNotes = {
+  tr: ["Web performansı ve rapor karşılaştırma","Destek talepleri ve SLA takibi","Roblox’ta robot tasarımı ve kurtarma"],
+  en: ["Web performance and report comparison","Support tickets and SLA tracking","Robot building and rescue in Roblox"],
+};
 const covers = ["webscope.png", "deskflow-cover.webp", "build-a-rescue-robot-cover.webp"];
 const stacks = ["Node.js / SQLite","ITSM / JavaScript","Roblox / Luau"];
 const mail = "yagozdemir0@gmail.com";
@@ -35,9 +40,11 @@ export default function Experience() {
   const [en, setEn] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [webgl, setWebgl] = useState(false);
+  const [drawn,setDrawn]=useState(false);
   const [detail, setDetail] = useState<number|null>(null);
   const model=useLab(en);
   const active = cuts.filter(c=>p>=c).length;
+  const wipe = reduced ? null : sceneWipe(p);
   const labels = en ? ["Home","About me","Experience","Projects","AI Lab","Contact"] : ["Ana sayfa","Hakkımda","Deneyim","Projeler","AI Lab","İletişim"];
   const scenes = en ? [
     ["Software developer · Ankara","Yağız","Özdemir.","I’m a software developer with a background in IT support. My current focus is AI engineering."],
@@ -62,6 +69,7 @@ export default function Experience() {
     media.addEventListener("change",sync);
     const gl = document.createElement("canvas").getContext("webgl2");
     setWebgl(!!gl);
+    if(!gl)setDrawn(true);
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
     return ()=>media.removeEventListener("change",sync);
   },[]);
@@ -80,7 +88,8 @@ export default function Experience() {
     const trigger = animation.scrollTrigger!;
     go.current = i=>lenis.scrollTo(trigger.start+(trigger.end-trigger.start)*stops[i],{duration:.85});
     function key(e:KeyboardEvent){
-      if(document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey) return;
+      if(e.defaultPrevented || document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if(e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [contenteditable=true]"))return;
       const at = cuts.filter(c=>state.value>=c).length;
       const keys:Record<string,number>={ArrowDown:at+1,ArrowUp:at-1,PageDown:at+1,PageUp:at-1,Home:0,End:last};
       if(!(e.key in keys)) return;
@@ -97,8 +106,8 @@ export default function Experience() {
     if(!el.open)el.showModal();
     el.scrollTop=0;
   },[detail]);
-  return <main className={"lf-experience"+(reduced?" lf-reduced":"")} data-phase={active} style={{"--progress":p,"--navy":1-Math.min(1,p*2.6)} as React.CSSProperties}>
-    <div className="intro" aria-hidden="true"><img src={(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/y.svg"} alt=""/>{Array.from({length:18},(_,i)=><span key={i} style={{"--n":i} as React.CSSProperties}>{["01","{ }","/","<>",";","10"][i%6]}</span>)}</div>
+  return <main className={"lf-experience"+(reduced?" lf-reduced":"")} data-phase={active} style={{"--progress":p,"--scene-travel":wipe?Math.abs(sceneOffset(p,active)):0,"--scene-edge":wipe?.edge} as React.CSSProperties}>
+    <Intro ready={drawn} reduced={reduced}/>
     <section ref={stage} className="lf-stage">
       <div className="lf-tide" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
@@ -106,7 +115,7 @@ export default function Experience() {
             d={`M -80 ${675+n*9} C 330 ${1020-n*13}, 570 ${255+n*21}, 950 ${392+n*11} S 1300 ${210+n*15}, 1600 ${55+n*7}`}/>)}
         </svg>
       </div>
-      <div className="lf-world" aria-hidden="true">{webgl && !reduced && <LiquidWorld model={model} progress={p} reducedMotion={detail!==null}/>}</div>
+      <div className="lf-world" aria-hidden="true">{webgl && !reduced && <LiquidWorld model={model} progress={p} reducedMotion={detail!==null} onReady={()=>setDrawn(true)}/>}</div>
       <header className="lf-header">
         <button className="lf-brand" aria-label={en?"Yağız Özdemir · Home":"Yağız Özdemir · Ana sayfa"} onClick={()=>go.current(0)}>
           <img src={(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/y.svg"} alt="" width="40" height="40"/>
@@ -119,25 +128,40 @@ export default function Experience() {
           title={en?"Switch to Turkish":"İngilizceye geç"}>{en?"EN":"TR"}</button>
       </header>
       <nav className="lf-nav" aria-label={en?"Scenes":"Sahneler"}>{labels.map((label,i)=>
-        <button key={i} onClick={()=>go.current(i)} aria-current={!reduced && active===i?"step":undefined}>{label}</button>)}</nav>
+        <button key={i} onClick={()=>go.current(i)} aria-current={!reduced && active===i?"step":undefined}>
+          <span className="scene-index" aria-hidden="true">{String(i+1).padStart(2,"0")}</span>
+          <span className="scene-label">{label}</span>
+        </button>)}</nav>
       {scenes.map(([tag,a,b,desc],i)=>{
-        const visible = reduced || i===active;
-        const offset = reduced ? 0 : Math.max(0,1-(p-(cuts[i-1]??-1))/.04)-Math.max(0,1-((cuts[i]??2)-p)/.04);
+        const upcoming = wipe?.index===i-1;
+        const outgoing = wipe?.index===i;
+        const visible = reduced || i===active || upcoming || outgoing;
+        const interactive = reduced || i===active;
+        const offset = sceneOffset(p,i);
         const Title = i===0?"h1":"h2";
-        return <div className="lf-frame" key={i} data-active={visible} inert={!visible} hidden={!visible}>
-          <article className="lf-copy" id={"scene-"+i} data-phase={i} style={reduced?undefined:{translate:offset*1.6+"vw 0",scale:1-.055*Math.abs(offset),transformOrigin:"left center"}}>
+        const clipPath = wipe&&outgoing ? `inset(0 0 0 ${wipe.edge})` :
+          wipe&&upcoming ? `inset(0 calc(100% - ${wipe.edge}) 0 0)` : undefined;
+        return <div className="lf-frame" key={i} data-active={interactive} inert={!interactive} hidden={!visible} style={{clipPath}}>
+          <article className="lf-copy" id={"scene-"+i} data-phase={i} style={reduced?undefined:{"--scene-offset":offset,"--scene-distance":Math.abs(offset)} as React.CSSProperties}>
             <p className="lf-eyebrow">{i===last && <img src={(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/y.svg"} alt="" width="34" height="34"/>}{tag}</p>
             <Title className="lf-title"><span>{a}</span>{b && <>{" "}<span>{b}</span></>}</Title>
             <p className="lf-description">{desc}</p>
-            {i===0 && <div className="lf-links"><Profiles/></div>}
+            {i===0 && <div className="lf-links hero-actions">
+              <button type="button" className="hero-projects" onClick={event=>{
+                if(event.detail===0 && !reduced)stage.current?.querySelector<HTMLButtonElement>(".lf-nav button:nth-child(4)")?.focus({preventScroll:true});
+                go.current(3);
+              }}>{en?"Explore projects":"Projelerimi keşfet"}</button>
+              <Profiles/>
+            </div>}
             {i===1 && <div className="lf-links exploration">
               <button onClick={()=>show(-3)}>{en?"Skills":"Yeteneklerim"} ↗</button>
             </div>}
             {i===2 && <div className="lf-links"><button onClick={()=>show(-1)}>{en?"View timeline":"Geçmişimi incele"} ↗</button></div>}
             {i===3 && <><div className="lf-project-rail">{projects.map((title,j)=>
-              <button className="lf-project-card" key={title} onClick={()=>show(j)}>
+              <button className="lf-project-card" key={title} aria-haspopup="dialog" onClick={()=>show(j)}>
                 <img src={(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/projects/"+covers[j]} alt=""/>
-                <small lang="en">{stacks[j]}</small><strong>{title} ↗</strong>
+                <span className="project-label"><strong>{title}</strong><small>{projectNotes[en?"en":"tr"][j]}</small></span>
+                <span className="project-arrow" aria-hidden="true">↗</span>
               </button>)}</div>
               <button className="repo-link" onClick={()=>show(-4)}>{en?"GitHub activity":"GitHub hareketleri"} ↗</button></>}
             {i===4 && <QuickLab model={model} open={()=>show(-2)} chat={()=>show(-5)}/>}
@@ -145,8 +169,6 @@ export default function Experience() {
           </article>
         </div>;
       })}
-      <footer className="lf-footer"><span className="lf-counter">0{active+1} / 0{stops.length}</span>
-        <button className="lf-scroll" onClick={()=>go.current((active+1)%stops.length)}>{active===last?(en?"Back to start ↑":"Başa dön ↑"):(en?"Scroll ↓":"Kaydır ↓")}</button></footer>
     </section>
     <dialog className={detail!==null && detail>=0?"project-view":detail===-2?"lab-view":detail===-5?"chat-view":""} ref={modal} data-lenis-prevent="" aria-labelledby="detail-title" onClose={()=>setDetail(null)} onClick={e=>{if(e.target===modal.current)modal.current.close();}}>
       <div className="lf-detail">

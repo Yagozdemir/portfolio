@@ -6,7 +6,7 @@ import * as THREE from "three";
 import {colors,samples,type Experiment} from "./Lab";
 
 // Depth is decorative. Neighbor selection uses the same two inputs as the plot.
-const positions=samples.map(([x,y],i)=>new THREE.Vector3((x-50)*.036,(y-5)*.35,.65*Math.sin(i*2.4)));
+export const positions=samples.map(([x,y],i)=>new THREE.Vector3((x-50)*.036,(y-5)*.35,.65*Math.sin(i*2.4)));
 const edges=positions.flatMap((start,i)=>positions.map((end,j)=>({end,j,d:start.distanceTo(end)}))
   .filter(({j})=>i!==j).sort((a,b)=>a.d-b.d).slice(0,3)
   .flatMap(({end})=>[...start.toArray(),...end.toArray()]));
